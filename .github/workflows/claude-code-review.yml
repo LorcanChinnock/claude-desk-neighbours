@@ -41,7 +41,7 @@ jobs:
 
       - name: Run Claude Code Review
         id: claude-review
-        uses: anthropics/claude-code-action@c0949c50a78c1ec8ce2647db36629b870e715d0c # v1
+        uses: anthropics/claude-code-action@4411a9e9b0283becf4b924f7bce360fd7756c78c # v1
         env:
           # Agents run in the background unless asked otherwise, and the review sometimes ended its
           # turn while they were still running, which ended the run with nothing posted (LorcanChinnock/shot#609).
