@@ -161,6 +161,10 @@ claude --plugin-dir plugins/<name>         # try one in a session, reloading on 
 CI runs the first two on every push and pull request. [CHANGELOG.md](CHANGELOG.md) has the history of what's
 changed.
 
+## Lorcan was here
+
+Desk Neighbours is one of Lorcan’s projects. They all live in a field of ash that keeps the footprints of everyone who walks it. [Come and walk it](https://lorcanwashere.com/#desk).
+
 ## License
 
 [MIT](LICENSE)
