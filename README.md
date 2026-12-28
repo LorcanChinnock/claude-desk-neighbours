@@ -1,5 +1,20 @@
 <p align="center">
-  <img src="docs/logo.png" width="760" alt="Desk Neighbours: small colleagues that sit around your Claude Code terminal, drawn as a prompt box with a neighbour's light on in the status row beneath it.">
+  <img src="docs/readme/banner.svg" width="100%" alt="The words Desk Neighbours above a terminal prompt. Four neighbours pop up behind the letters, with a tennis racket, a camera, a skip sign and a mirror, and bounce a tennis ball from one to the next and back.">
+</p>
+
+<h3 align="center">Four small colleagues for Claude Code.</h3>
+
+<p align="center">
+  They sit around your prompt, do one job each,<br>
+  and only pipe up when there's something worth saying.
+</p>
+
+<p align="center">
+  <a href="#install"><b>Install</b></a> &nbsp;·&nbsp;
+  <a href="#meet-the-neighbours">Meet the neighbours</a> &nbsp;·&nbsp;
+  <a href="#what-runs-in-the-background">What runs in the background</a> &nbsp;·&nbsp;
+  <a href="#where-it-stands">Where it stands</a> &nbsp;·&nbsp;
+  <a href="CHANGELOG.md">Changelog</a>
 </p>
 
 <p align="center">
@@ -8,23 +23,30 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
 </p>
 
-<p align="center">
-  <a href="#-your-serve">🎾 Your Serve</a> ·
-  <a href="#-show--tell">📸 Show & Tell</a> ·
-  <a href="#️-whats-next">⏭️ What's Next</a> ·
-  <a href="#-reflect">🪞 Reflect</a>
-</p>
+## Meet the neighbours
 
-Claude Code does the actual work well. It's the stuff around the work that slips. It asks you something in the
-last line of a long reply. The screenshot you pasted three prompts ago is just `[Image #1]`. The session gets so
-long that the context fills up. What the session taught Claude is gone when it ends. **Desk Neighbours** are four small mods for that kind of thing. They sit in a status row under your prompt and only pipe up, in a
-single line above it, when there's something worth saying.
+Claude Code does the actual work well. It's the stuff around the work that slips, and that's what these four are for.
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/readme/your-serve.svg" width="100%" alt="A neighbour in a headband with a tennis racket"><br><b>Your Serve</b><br><i>For the question at the bottom of a long answer.</i><br>Press it and Claude asks each open question in its own picker, one at a time. <a href="#your-serve">More</a></td>
+<td width="50%" valign="top"><img src="docs/readme/show-and-tell.svg" width="100%" alt="A neighbour with a camera round their neck, and a photo pinned beside them"><br><b>Show &amp; Tell</b><br><i>For the screenshot that is only [Image #1].</i><br>Shows a thumbnail as soon as you paste, and keeps a gallery of the session. <a href="#show--tell">More</a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/readme/whats-next.svg" width="100%" alt="A neighbour holding up a skip sign"><br><b>What’s Next</b><br><i>For the session that got too long.</i><br>Writes a briefing for the next task and starts it in a fresh context. <a href="#whats-next">More</a></td>
+<td width="50%" valign="top"><img src="docs/readme/reflect.svg" width="100%" alt="A neighbour in glasses holding up a mirror"><br><b>Reflect</b><br><i>For everything Claude learned today.</i><br>Looks back over the session and writes down what is worth keeping. <a href="#reflect">More</a></td>
+</tr>
+</table>
+
+## Install
+
+Add the marketplace in Claude Code:
 
 ```
 /plugin marketplace add LorcanChinnock/claude-desk-neighbours
 ```
 
-Then install whichever ones you want. They each work on their own, and play nicely together if you have more than one:
+Then install whichever ones you want. Each works on its own, and they get along if you have more than one:
 
 ```
 /plugin install your-serve@claude-desk-neighbours
@@ -33,65 +55,45 @@ Then install whichever ones you want. They each work on their own, and play nice
 /plugin install reflect@claude-desk-neighbours
 ```
 
----
+## What each one does
 
-## 🎾 Your Serve
+### Your Serve
 
-**A button that has Claude ask you what it needs, so you don't miss the question at the bottom of a long answer.**
-
-- Click `🎾 your serve` in the status row, or run `/your-serve`, and Claude asks each open question in its own
-  question picker, one at a time, with the options it would suggest.
+- Click `🎾 your serve` in the status row, or run `/your-serve`, and Claude asks each open question in its own question picker, one at a time, with the options it would suggest.
 - If nothing is waiting on you, Claude says so in one line.
 - Press it whenever you like. If Claude is still working, the request waits until the turn is over.
 
 [Everything Your Serve does →](plugins/your-serve)
 
-## 📸 Show & Tell
+### Show & Tell
 
-**Shows a thumbnail as soon as you paste a screenshot, and keeps a gallery of every image in the session.**
+<p align="center">
+  <img src="docs/readme/gallery.webp" width="82%" alt="The Show &amp; Tell gallery in a terminal: a preview of checkout.png with keys to open it, insert its path, copy its path or show it in its folder, and a list of the two images from the session.">
+</p>
 
-![A pasted screenshot of a broken checkout shows as a thumbnail before sending; Claude fixes it and snapshots the page, and /gallery shows both](docs/screenshots/show-and-tell.gif)
-
-- Hit `ctrl+v` with a screenshot on your clipboard and a thumbnail shows up above the prompt straight away,
-  before you've sent anything. It disappears when you send, or after 20 seconds.
-- Claude's pictures show up the same way: images it reads, screenshots from browser and MCP tools, and anything
-  it writes or generates with a command (`playwright screenshot`, a chart script).
-- `/gallery` lists them all, newest first, with a big preview. From there you can open one, put `@path` in your
-  prompt, copy its path or show it in its folder.
-- Pictures only render in terminals that support the kitty graphics protocol, like Ghostty and kitty. Other
-  terminals and tmux show the same rows as text. It does nothing in the Claude desktop app, which previews
-  pictures itself.
+- Hit `ctrl+v` with a screenshot on your clipboard and a thumbnail shows up above the prompt straight away, before you've sent anything. It disappears when you send, or after 20 seconds.
+- Claude's pictures show up the same way: images it reads, screenshots from browser and MCP tools, and anything it writes or generates with a command (`playwright screenshot`, a chart script).
+- `/gallery` lists them all, newest first, with a big preview. From there you can open one, put `@path` in your prompt, copy its path or show it in its folder.
+- Pictures only render in terminals that support the kitty graphics protocol, like Ghostty and kitty. Other terminals and tmux show the same rows as text. It does nothing in the Claude desktop app, which previews pictures itself.
 
 [Everything Show & Tell does →](plugins/show-and-tell)
 
-## ⏭️ What's Next
+### What's Next
 
-**When a session gets long, writes a briefing for the next task and starts it in a fresh context.**
-
-- Click `⏭️ whats next` in the status row, or run `/whats-next [focus]`. Claude writes a self-contained prompt for
-  the next task: the goal, where things stand, the files that matter, decisions made, what didn't work, and how to
-  check it's done. Add a focus (`/whats-next the auth tests`) to pick the task yourself.
-- The briefing opens in a pane. `Start` clears the conversation and sends it as the first prompt, `Edit` clears it
-  and puts the briefing in your prompt box, `Copy` copies it, and `Cancel` leaves everything as it was.
+- Click `⏭️ whats next` in the status row, or run `/whats-next [focus]`. Claude writes a self-contained prompt for the next task: the goal, where things stand, the files that matter, decisions made, what didn't work, and how to check it's done. Add a focus (`/whats-next the auth tests`) to pick the task yourself.
+- The briefing opens in a pane. `Start` clears the conversation and sends it as the first prompt, `Edit` clears it and puts the briefing in your prompt box, `Copy` copies it, and `Cancel` leaves everything as it was.
 - When the context gets to 70% full, the band above the prompt offers a fresh start, once per session.
 - If nothing is left to do, it says so in one line.
 
 [Everything What's Next does →](plugins/whats-next)
 
-## 🪞 Reflect
+### Reflect
 
-**One press has Claude look back over the session and write down what's worth keeping, so the next one starts smarter.**
-
-- Click `🪞 reflect` in the status row, or run `/reflect`, and Claude goes back over the conversation for your
-  corrections, its own mistakes, things it had to dig for and approaches that worked.
-- It puts each finding in the one place it belongs: its memory, the project's `CLAUDE.md`, the docs, or a skill.
-  It skips what the repo already records, and keeps instruction files short.
-- It never edits your user-level `CLAUDE.md` or settings without asking first. It ends with a list of what it
-  changed and where.
+- Click `🪞 reflect` in the status row, or run `/reflect`, and Claude goes back over the conversation for your corrections, its own mistakes, things it had to dig for and approaches that worked.
+- It puts each finding in the one place it belongs: its memory, the project's `CLAUDE.md`, the docs, or a skill. It skips what the repo already records, and keeps instruction files short.
+- It never edits your user-level `CLAUDE.md` or settings without asking first. It ends with a list of what it changed and where.
 
 [Everything Reflect does →](plugins/reflect)
-
----
 
 ## How they work together
 
@@ -99,7 +101,7 @@ Your Serve, What's Next and Reflect each add an item to the status row under the
 Show & Tell has no status-row item: run `/gallery`, or click `Gallery` in its band, to open its pane; Esc closes
 it. What's Next's review pane opens the same way and closes with Esc too.
 
-```
+```text
 ? for shortcuts   🎾 your serve   ⏭️ whats next   🪞 reflect
 ```
 
@@ -130,7 +132,7 @@ Here's what goes on behind the scenes, so you know before you install:
   (macOS and Linux).
 - Nothing is sent anywhere else.
 
-## Requirements
+## Where it stands
 
 Desk Neighbours are mods, which means they're plugins written against Claude Code's function-hook API. That API
 is still in early access. They're built and tested on Claude Code 2.1.289, and since the API can change between
