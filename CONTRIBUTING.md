@@ -10,8 +10,8 @@ Every pull request runs two required checks:
   commit message, and release-please reads it to pick the next version: `feat` bumps the minor version, `fix` the
   patch, and a `!` the major.
 
-Claude also reviews each push to a pull request, except drafts and the release PR. Mention `@claude` in a comment to
-ask it something.
+Claude also reviews each push to a pull request, except drafts, the release PR and Dependabot's updates, because the
+review action refuses to run for a bot. Mention `@claude` in a comment to ask it something.
 
 ## Releases
 
